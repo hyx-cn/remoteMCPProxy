@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Git
+.git/
+.gitignore
+
+# Tests
+tests/
+*.tmp
+
+# Docs (not needed in image)
+docs/
+
+# Scripts (not needed in image)
+scripts/
+
+# Logs
+*.log
+logs/
+
+# Config (use volume mount instead)
+.env
+config/*.yaml
+!config/*.yaml.example
+
+# Temporary files
+STATUS.md
+START.md
+IMPLEMENTATION_SUMMARY.md

@@ -1,0 +1,26 @@
+# MCP Connector 配置文件示例
+# 复制此文件为 connector_config.yaml 并修改配置
+
+# 代理服务器 WebSocket 地址
+# 使用 ws:// 或 wss://（生产环境推荐 wss）
+proxy_url: ws://127.0.0.1:10086/ws/connector
+
+# 后端标识符（唯一）
+# 客户端通过这个 ID 来指定要连接的后端
+backend_id: my-internal-server
+
+# 认证 Token
+# 用于连接器向代理服务器注册时的身份验证
+token: your-secret-token-12345
+
+# 本地 MCP Server 地址
+# 连接器会连接到这个地址的 MCP Server
+local_mcp_url: http://127.0.0.1:9012
+
+# 重连间隔（秒）
+# 连接断开后等待多久重新连接
+reconnect_interval: 5
+
+# 心跳间隔（秒）
+# 定期发送心跳保持连接活跃
+heartbeat_interval: 30

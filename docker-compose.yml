@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # MCP 代理服务器
+  proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mcp-proxy
+    restart: unless-stopped
+    ports:
+      - "${PORT:-10086}:10086"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=10086
+      - DEFAULT_BACKEND_URL=${DEFAULT_BACKEND_URL:-http://host.docker.internal:9012}
+      - ENABLE_REVERSE_CONNECTOR=${ENABLE_REVERSE_CONNECTOR:-true}
+      - CONNECTOR_TOKENS=${CONNECTOR_TOKENS:-}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - ./.env:/app/.env:ro
+    networks:
+      - mcp-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:10086/health', timeout=2.0)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # MCP 连接器（可选）
+  connector:
+    build:
+      context: .
+      dockerfile: Dockerfile.connector
+    container_name: mcp-connector
+    restart: unless-stopped
+    # 使用 host 网络模式以访问本地 MCP Server
+    # 如果在同一 docker-compose 中运行 MCP Server，使用 bridge 网络
+    network_mode: host
+    volumes:
+      - ./config/connector_config.yaml:/app/config/connector_config.yaml:ro
+    depends_on:
+      proxy:
+        condition: service_healthy
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # 如果不需要连接器，可以注释掉此服务
+
+networks:
+  mcp-network:
+    driver: bridge

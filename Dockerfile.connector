@@ -1,0 +1,25 @@
+# Dockerfile for MCP Connector
+FROM python:3.11-slim
+
+LABEL maintainer="MCP Proxy Contributors"
+LABEL description="MCP Connector - Reverse connection agent for MCP servers"
+
+# 设置工作目录
+WORKDIR /app
+
+# 只安装连接器需要的依赖
+RUN pip install --no-cache-dir \
+    websockets==12.0 \
+    pyyaml==6.0.1 \
+    httpx==0.27.0
+
+# 复制源码
+COPY src/__init__.py ./src/
+COPY src/connector.py ./src/
+COPY config/connector_config.yaml.example ./config/connector_config.yaml.example
+
+# 设置环境变量
+ENV PYTHONUNBUFFERED=1
+
+# 启动命令（配置文件通过 volume 挂载）
+CMD ["python", "-m", "src.connector", "--config", "config/connector_config.yaml"]

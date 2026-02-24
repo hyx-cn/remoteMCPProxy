@@ -1,0 +1,15 @@
+# SSE 示例服务器
+Flask==3.0.0
+
+# MCP Proxy 服务器
+fastapi==0.115.0
+uvicorn[standard]==0.30.0
+mcp==1.0.0
+httpx==0.27.0
+sse-starlette==2.1.0
+python-multipart==0.0.9
+pydantic-settings==2.5.2
+
+# 反向连接器
+websockets==12.0
+pyyaml==6.0.1
